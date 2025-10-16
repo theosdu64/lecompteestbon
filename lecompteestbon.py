@@ -1,26 +1,5 @@
 import random
-
-def input_yes_or_no(prompt):
-    """
-    Demande à l'utilisateur de répondre oui ou non à une question.
-
-    :param prompt: message d'invite à la saisie
-    :return: True s'il a répondu oui
-    """
-    valid_answer = False
-    answer_str = None
-    # dictionnaire associant les réponses admises à leur valeur booléenne
-    answers_values = {'o': True, 'oui': True, 'n': False, 'non': False}
-
-    print(prompt)
-    print("répondre {o, oui} ou {n, non} (casse ignorée)")
-    while not valid_answer:
-        answer_str = input().strip().lower()
-        valid_answer = (answer_str in answers_values)
-        if not valid_answer:
-            print("Merci de saisir une réponse valide !")
-
-    return answers_values[answer_str]
+import numpy as np
 
 def generate_rand(fst,scd):
     return random.randint(fst, scd)
@@ -39,8 +18,10 @@ def operation(op, number_one, number_two):
         case 'div':
             return number_one / number_two
 
+
 def generate_plaque():
     from_one_to_ten = [generate_rand(1,10) for _ in range(3)]
     rest = [25,50, generate_choice(75,100)]
     return from_one_to_ten + rest
 
+print(operation('add', 2 ,2))
