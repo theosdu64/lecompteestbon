@@ -51,6 +51,9 @@ def input_yes_or_no(prompt):
     return answers_values[answer_str]
 
 def generate_rand():
+    return random.randint(101,999)
+
+def generate_unique_rand():
     return random.sample(range(1,11), 3)
 
 def generate_choice(fst,scd):
@@ -68,17 +71,25 @@ def operation(op, number_one, number_two):
             return number_one / number_two
 
 def generate_plaque():
-    from_one_to_ten = generate_rand()
+    from_one_to_ten = generate_unique_rand()
     rest = [25,50, generate_choice(75,100)]
     return from_one_to_ten + rest    
 
-def main():
-    plaque = generate_plaque()
-    print(plaque)
 
-    # user_number = user_input(input_choice_numbers, lambda x: user_input_number_condition(x, plaque))
-    user_operation = user_input(user_choice_operation, user_input_operation_condition)
-    return user_operation
+def main():
+    continue_game = True
+    plaque = generate_plaque()
+    num_to_find = generate_rand()
+    print(plaque)
+    print(num_to_find)
+    # while continue_game:  
+    #     user_number = user_input(input_choice_numbers, lambda x: user_input_number_condition(x, plaque))
+    #     user_operation = user_input(user_choice_operation, user_input_operation_condition)  
+    #     print(user_number, user_operation)
+    #     continue_game = input_yes_or_no('Voulez vous continuez')
+
+
+        
 
 if __name__ == '__main__':
     main()
