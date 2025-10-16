@@ -4,6 +4,7 @@ operation_data= ['+', '-', '*', '/']
 
 input_choice_numbers = 'Choissez deux nombre dans la plaque: '
 user_choice_operation = "Quel type d'operation souhaitez vous faire: "
+user_input_operation_condition = lambda x : x not in operation_data 
 
 def user_input_number_condition(x,plaque):
     parts = x.strip().split()
@@ -16,7 +17,6 @@ def user_input_number_condition(x,plaque):
 
     return not all(n in plaque for n in numbers)
 
-user_input_operation_condition = lambda x : x not in operation_data 
 
 def user_input(message, condition):
     """
@@ -82,11 +82,11 @@ def main():
     num_to_find = generate_rand()
     print(plaque)
     print(num_to_find)
-    # while continue_game:  
-    #     user_number = user_input(input_choice_numbers, lambda x: user_input_number_condition(x, plaque))
-    #     user_operation = user_input(user_choice_operation, user_input_operation_condition)  
-    #     print(user_number, user_operation)
-    #     continue_game = input_yes_or_no('Voulez vous continuez')
+    while continue_game:  
+        user_number = user_input(input_choice_numbers, lambda x: user_input_number_condition(x, plaque))
+        user_operation = user_input(user_choice_operation, user_input_operation_condition)  
+        print(user_number, user_operation)
+        continue_game = input_yes_or_no('Voulez vous continuez')
 
 
         
