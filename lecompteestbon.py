@@ -1,5 +1,31 @@
 import random
 
+operation_data= ['sum', 'sub', 'mul', 'div']
+
+input_choice_numbers = 'Choissez deux nombre dans la plaque: '
+user_choice_operation = "Quel type d'operation souhaitez vous faire: "
+
+def user_input_number_condition(x,plaque):
+    parts = x.strip().split()
+    if len(parts) != 2:
+        return True  
+    if not all(part.isdigit() for part in parts):
+        return True  
+
+    numbers = list(map(int, parts))
+
+    return not all(n in plaque for n in numbers)
+
+def user_input(message, condition):
+    """
+    Genere un input personalisable
+    """
+    first_input = input(message)
+    while condition(first_input):
+        print("Entrée invalide, réessaie.")
+        first_input = input(message)
+    return first_input
+
 def input_yes_or_no(prompt):
     """
     Demande à l'utilisateur de répondre oui ou non à une question.
@@ -22,15 +48,15 @@ def input_yes_or_no(prompt):
 
     return answers_values[answer_str]
 
-def generate_rand(fst,scd):
-    return random.randint(fst, scd)
+def generate_rand():
+    return random.sample(range(1,11), 3)
 
 def generate_choice(fst,scd):
     return random.choice([fst,scd])
 
 def operation(op, number_one, number_two):
     match op:
-        case 'add':
+        case 'sum':
             return number_one + number_two
         case 'sub':
             return number_one - number_two
@@ -40,6 +66,18 @@ def operation(op, number_one, number_two):
             return number_one / number_two
 
 def generate_plaque():
-    from_one_to_ten = [generate_rand(1,10) for _ in range(3)]
+    from_one_to_ten = generate_rand()
     rest = [25,50, generate_choice(75,100)]
-    return from_one_to_ten + rest
+    return from_one_to_ten + rest    
+
+def main():
+    plaque = generate_plaque()
+    print(plaque)
+
+    user_number = user_input(input_choice_numbers, lambda x: user_input_number_condition(x, plaque))
+    # user_operation = user_input(user_choice_operation, condition_choice_operation)
+    return user_number
+
+if __name__ == '__main__':
+    main()
+
