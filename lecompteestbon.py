@@ -59,6 +59,9 @@ def generate_unique_rand():
 def generate_choice(fst,scd):
     return random.choice([fst,scd])
 
+def transform_uniquestr_to_many_num(str):
+    return  [int(num) for num in str.split()]
+
 def operation(op, number_one, number_two):
     match op:
         case '+':
@@ -69,6 +72,13 @@ def operation(op, number_one, number_two):
             return number_one * number_two
         case '/':
             return number_one / number_two
+
+def do_operation(user_number,op):
+    fst = user_number[0]
+    scd = user_number[1]
+
+    res = operation(op,fst,scd)
+    return res
 
 def generate_plaque():
     from_one_to_ten = generate_unique_rand()
@@ -81,16 +91,18 @@ def main():
     plaque = generate_plaque()
     num_to_find = generate_rand()
     print(plaque)
-    print(num_to_find)
-    while continue_game:  
+    while continue_game:
         user_number = user_input(input_choice_numbers, lambda x: user_input_number_condition(x, plaque))
         user_operation = user_input(user_choice_operation, user_input_operation_condition)  
-        print(user_number, user_operation)
+        selectioned_number = (transform_uniquestr_to_many_num(user_number))
+        print(selectioned_number)
+        print(do_operation(selectioned_number,user_operation))
         continue_game = input_yes_or_no('Voulez vous continuez')
 
+# test = '1 4'
 
-        
-
+# numbers = [int(num) for num in test.split()]
+# print(numbers)
 if __name__ == '__main__':
     main()
 
